@@ -1,27 +1,125 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="theme-dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>数独</title>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: "Segoe UI", sans-serif; background: #1a1a2e; color: #eaeaea; margin: 0; padding: 16px; min-height: 100vh; }
+
+    /* 基础样式 */
+    body { font-family: "Segoe UI", sans-serif; margin: 0; padding: 16px; min-height: 100vh; }
     h1 { text-align: center; margin-bottom: 16px; }
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; justify-content: center; }
     .toolbar label { margin-right: 4px; }
-    .toolbar select { padding: 6px 10px; border-radius: 6px; background: #16213e; color: #eaeaea; border: 1px solid #2a2a4a; }
-    .toolbar button { padding: 8px 16px; border-radius: 6px; background: #e94560; color: #fff; border: none; cursor: pointer; font-weight: bold; }
+    .toolbar select { padding: 6px 10px; border-radius: 6px; border: 1px solid; }
+    .toolbar button { padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; }
     .toolbar button:hover { opacity: 0.9; }
-    .toolbar button.secondary { background: #0f3460; }
-    #board { margin: 0 auto; border-collapse: collapse; background: #2a2a4a; border: 2px solid #2a2a4a; }
-    #board td { width: 40px; height: 40px; padding: 0; border: 1px solid #3a3a5a; }
-    #board td:nth-child(3n) { border-right: 2px solid #0f3460; }
-    #board tr:nth-child(3n) td { border-bottom: 2px solid #0f3460; }
-    #board input { width: 100%; height: 100%; border: none; background: #16213e; color: #eaeaea; text-align: center; font-size: 18px; font-weight: bold; }
-    #board input.fixed { background: #0f3460; color: #aaa; }
-    #board input:focus { outline: 2px solid #e94560; outline-offset: -2px; }
-    #msg { text-align: center; margin-top: 12px; min-height: 24px; color: #e94560; }
+    #board { margin: 0 auto; border-collapse: collapse; border: 2px solid; }
+    #board td { width: 40px; height: 40px; padding: 0; border: 1px solid; }
+    #board input { width: 100%; height: 100%; border: none; text-align: center; font-size: 18px; font-weight: bold; }
+    #board input:focus { outline: 2px solid; outline-offset: -2px; }
+    #msg { text-align: center; margin-top: 12px; min-height: 24px; }
+
+    /* 深色主题 (默认) */
+    .theme-dark {
+      --bg: #1a1a2e;
+      --text: #eaeaea;
+      --primary: #e94560;
+      --secondary: #0f3460;
+      --panel: #2a2a4a;
+      --panel-light: #16213e;
+      --border: #3a3a5a;
+      --success: #4ade80;
+      --error: #e94560;
+    }
+    .theme-dark body { background: var(--bg); color: var(--text); }
+    .theme-dark .toolbar select { background: var(--panel-light); color: var(--text); border-color: var(--panel); }
+    .theme-dark .toolbar button { background: var(--primary); color: #fff; }
+    .theme-dark .toolbar button.secondary { background: var(--secondary); }
+    .theme-dark #board { background: var(--panel); border-color: var(--panel); }
+    .theme-dark #board td { border-color: var(--border); }
+    .theme-dark #board td:nth-child(3n) { border-right: 2px solid var(--secondary); }
+    .theme-dark #board tr:nth-child(3n) td { border-bottom: 2px solid var(--secondary); }
+    .theme-dark #board input { background: var(--panel-light); color: var(--text); }
+    .theme-dark #board input.fixed { background: var(--secondary); color: #aaa; }
+    .theme-dark #board input:focus { outline-color: var(--primary); }
+    .theme-dark #msg { color: var(--error); }
+
+    /* 浅色主题 */
+    .theme-light {
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --primary: #3b82f6;
+      --secondary: #e2e8f0;
+      --panel: #ffffff;
+      --panel-light: #f1f5f9;
+      --border: #cbd5e1;
+      --success: #22c55e;
+      --error: #ef4444;
+    }
+    .theme-light body { background: var(--bg); color: var(--text); }
+    .theme-light .toolbar select { background: var(--panel-light); color: var(--text); border-color: var(--border); }
+    .theme-light .toolbar button { background: var(--primary); color: #fff; }
+    .theme-light .toolbar button.secondary { background: var(--secondary); color: var(--text); }
+    .theme-light #board { background: var(--panel); border-color: var(--border); }
+    .theme-light #board td { border-color: var(--border); }
+    .theme-light #board td:nth-child(3n) { border-right: 2px solid #94a3b8; }
+    .theme-light #board tr:nth-child(3n) td { border-bottom: 2px solid #94a3b8; }
+    .theme-light #board input { background: var(--panel-light); color: var(--text); }
+    .theme-light #board input.fixed { background: var(--secondary); color: #64748b; }
+    .theme-light #board input:focus { outline-color: var(--primary); }
+    .theme-light #msg { color: var(--error); }
+
+    /* 暖色调主题 */
+    .theme-warm {
+      --bg: #fef3c7;
+      --text: #78350f;
+      --primary: #ea580c;
+      --secondary: #fed7aa;
+      --panel: #fffbeb;
+      --panel-light: #fef3c7;
+      --border: #fcd34d;
+      --success: #65a30d;
+      --error: #dc2626;
+    }
+    .theme-warm body { background: var(--bg); color: var(--text); }
+    .theme-warm .toolbar select { background: var(--panel-light); color: var(--text); border-color: var(--border); }
+    .theme-warm .toolbar button { background: var(--primary); color: #fff; }
+    .theme-warm .toolbar button.secondary { background: var(--secondary); color: var(--text); }
+    .theme-warm #board { background: var(--panel); border-color: var(--border); }
+    .theme-warm #board td { border-color: var(--border); }
+    .theme-warm #board td:nth-child(3n) { border-right: 2px solid #f59e0b; }
+    .theme-warm #board tr:nth-child(3n) td { border-bottom: 2px solid #f59e0b; }
+    .theme-warm #board input { background: var(--panel-light); color: var(--text); }
+    .theme-warm #board input.fixed { background: var(--secondary); color: #92400e; }
+    .theme-warm #board input:focus { outline-color: var(--primary); }
+    .theme-warm #msg { color: var(--error); }
+
+    /* 冷色调主题 */
+    .theme-cool {
+      --bg: #e0f2fe;
+      --text: #0c4a6e;
+      --primary: #0284c7;
+      --secondary: #bae6fd;
+      --panel: #f0f9ff;
+      --panel-light: #e0f2fe;
+      --border: #7dd3fc;
+      --success: #10b981;
+      --error: #dc2626;
+    }
+    .theme-cool body { background: var(--bg); color: var(--text); }
+    .theme-cool .toolbar select { background: var(--panel-light); color: var(--text); border-color: var(--border); }
+    .theme-cool .toolbar button { background: var(--primary); color: #fff; }
+    .theme-cool .toolbar button.secondary { background: var(--secondary); color: var(--text); }
+    .theme-cool #board { background: var(--panel); border-color: var(--border); }
+    .theme-cool #board td { border-color: var(--border); }
+    .theme-cool #board td:nth-child(3n) { border-right: 2px solid #0ea5e9; }
+    .theme-cool #board tr:nth-child(3n) td { border-bottom: 2px solid #0ea5e9; }
+    .theme-cool #board input { background: var(--panel-light); color: var(--text); }
+    .theme-cool #board input.fixed { background: var(--secondary); color: #0369a1; }
+    .theme-cool #board input:focus { outline-color: var(--primary); }
+    .theme-cool #msg { color: var(--error); }
   </style>
 </head>
 <body>
@@ -32,6 +130,13 @@
       <option value="easy">简单</option>
       <option value="medium" selected>中等</option>
       <option value="hard">困难</option>
+    </select>
+    <label>皮肤：</label>
+    <select id="theme">
+      <option value="dark">深色</option>
+      <option value="light">浅色</option>
+      <option value="warm">暖色</option>
+      <option value="cool">冷色</option>
     </select>
     <button id="btnNew">新游戏</button>
     <button id="btnCheck" class="secondary">检查答案</button>
@@ -101,7 +206,24 @@
     function setMsg(text, isErr) {
       const el = document.getElementById("msg");
       el.textContent = text;
-      el.style.color = isErr ? "#e94560" : "#4ade80";
+      const html = document.documentElement;
+      const isDark = html.classList.contains("theme-dark");
+      const isLight = html.classList.contains("theme-light");
+      const isWarm = html.classList.contains("theme-warm");
+      const isCool = html.classList.contains("theme-cool");
+      
+      if (isDark) el.style.color = isErr ? "#e94560" : "#4ade80";
+      else if (isLight) el.style.color = isErr ? "#ef4444" : "#22c55e";
+      else if (isWarm) el.style.color = isErr ? "#dc2626" : "#65a30d";
+      else if (isCool) el.style.color = isErr ? "#dc2626" : "#10b981";
+    }
+
+    function setTheme(themeName) {
+      const html = document.documentElement;
+      html.classList.remove("theme-dark", "theme-light", "theme-warm", "theme-cool");
+      html.classList.add("theme-" + themeName);
+      localStorage.setItem("sudoku-theme", themeName);
+      document.getElementById("theme").value = themeName;
     }
 
     async function newGame() {
@@ -153,6 +275,14 @@
     document.getElementById("btnNew").addEventListener("click", newGame);
     document.getElementById("btnCheck").addEventListener("click", check);
     document.getElementById("btnSolution").addEventListener("click", showSolution);
+    
+    document.getElementById("theme").addEventListener("change", function() {
+      setTheme(this.value);
+    });
+    
+    const savedTheme = localStorage.getItem("sudoku-theme");
+    if (savedTheme) setTheme(savedTheme);
+    
     newGame();
   </script>
 </body>
