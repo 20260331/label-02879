@@ -6,22 +6,93 @@
   <title>数独</title>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: "Segoe UI", sans-serif; background: #1a1a2e; color: #eaeaea; margin: 0; padding: 16px; min-height: 100vh; }
+    body { font-family: "Segoe UI", sans-serif; margin: 0; padding: 16px; min-height: 100vh; transition: all 0.3s ease; }
     h1 { text-align: center; margin-bottom: 16px; }
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; justify-content: center; }
     .toolbar label { margin-right: 4px; }
-    .toolbar select { padding: 6px 10px; border-radius: 6px; background: #16213e; color: #eaeaea; border: 1px solid #2a2a4a; }
-    .toolbar button { padding: 8px 16px; border-radius: 6px; background: #e94560; color: #fff; border: none; cursor: pointer; font-weight: bold; }
+    .toolbar select { padding: 6px 10px; border-radius: 6px; border: 1px solid; }
+    .toolbar button { padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; transition: opacity 0.2s; }
     .toolbar button:hover { opacity: 0.9; }
-    .toolbar button.secondary { background: #0f3460; }
-    #board { margin: 0 auto; border-collapse: collapse; background: #2a2a4a; border: 2px solid #2a2a4a; }
-    #board td { width: 40px; height: 40px; padding: 0; border: 1px solid #3a3a5a; }
-    #board td:nth-child(3n) { border-right: 2px solid #0f3460; }
-    #board tr:nth-child(3n) td { border-bottom: 2px solid #0f3460; }
-    #board input { width: 100%; height: 100%; border: none; background: #16213e; color: #eaeaea; text-align: center; font-size: 18px; font-weight: bold; }
-    #board input.fixed { background: #0f3460; color: #aaa; }
-    #board input:focus { outline: 2px solid #e94560; outline-offset: -2px; }
-    #msg { text-align: center; margin-top: 12px; min-height: 24px; color: #e94560; }
+    #board { margin: 0 auto; border-collapse: collapse; border: 2px solid; }
+    #board td { width: 40px; height: 40px; padding: 0; border: 1px solid; }
+    #board input { width: 100%; height: 100%; border: none; text-align: center; font-size: 18px; font-weight: bold; }
+    #board input:focus { outline-offset: -2px; }
+    #msg { text-align: center; margin-top: 12px; min-height: 24px; }
+
+    .theme-dark {
+      background: #1a1a2e; color: #eaeaea;
+    }
+    .theme-dark .toolbar select { background: #16213e; color: #eaeaea; border-color: #2a2a4a; }
+    .theme-dark .toolbar button { background: #e94560; color: #fff; }
+    .theme-dark .toolbar button.secondary { background: #0f3460; }
+    .theme-dark #board { background: #2a2a4a; border-color: #2a2a4a; }
+    .theme-dark #board td { border-color: #3a3a5a; }
+    .theme-dark #board td:nth-child(3n) { border-right-color: #0f3460; }
+    .theme-dark #board tr:nth-child(3n) td { border-bottom-color: #0f3460; }
+    .theme-dark #board input { background: #16213e; color: #eaeaea; }
+    .theme-dark #board input.fixed { background: #0f3460; color: #aaa; }
+    .theme-dark #board input:focus { outline: 2px solid #e94560; }
+    .theme-dark #msg { color: #e94560; }
+
+    .theme-light {
+      background: #f8f9fa; color: #212529;
+    }
+    .theme-light .toolbar select { background: #ffffff; color: #212529; border-color: #ced4da; }
+    .theme-light .toolbar button { background: #dc3545; color: #fff; }
+    .theme-light .toolbar button.secondary { background: #0d6efd; }
+    .theme-light #board { background: #ffffff; border-color: #adb5bd; }
+    .theme-light #board td { border-color: #dee2e6; }
+    .theme-light #board td:nth-child(3n) { border-right-color: #495057; }
+    .theme-light #board tr:nth-child(3n) td { border-bottom-color: #495057; }
+    .theme-light #board input { background: #ffffff; color: #212529; }
+    .theme-light #board input.fixed { background: #e9ecef; color: #6c757d; }
+    .theme-light #board input:focus { outline: 2px solid #dc3545; }
+    .theme-light #msg { color: #dc3545; }
+
+    .theme-blue {
+      background: #e3f2fd; color: #1a237e;
+    }
+    .theme-blue .toolbar select { background: #ffffff; color: #1a237e; border-color: #90caf9; }
+    .theme-blue .toolbar button { background: #1976d2; color: #fff; }
+    .theme-blue .toolbar button.secondary { background: #0288d1; }
+    .theme-blue #board { background: #ffffff; border-color: #bbdefb; }
+    .theme-blue #board td { border-color: #e3f2fd; }
+    .theme-blue #board td:nth-child(3n) { border-right-color: #1565c0; }
+    .theme-blue #board tr:nth-child(3n) td { border-bottom-color: #1565c0; }
+    .theme-blue #board input { background: #f5f9ff; color: #1a237e; }
+    .theme-blue #board input.fixed { background: #bbdefb; color: #5472d3; }
+    .theme-blue #board input:focus { outline: 2px solid #1976d2; }
+    .theme-blue #msg { color: #1976d2; }
+
+    .theme-green {
+      background: #e8f5e9; color: #1b5e20;
+    }
+    .theme-green .toolbar select { background: #ffffff; color: #1b5e20; border-color: #a5d6a7; }
+    .theme-green .toolbar button { background: #2e7d32; color: #fff; }
+    .theme-green .toolbar button.secondary { background: #388e3c; }
+    .theme-green #board { background: #ffffff; border-color: #c8e6c9; }
+    .theme-green #board td { border-color: #e8f5e9; }
+    .theme-green #board td:nth-child(3n) { border-right-color: #2e7d32; }
+    .theme-green #board tr:nth-child(3n) td { border-bottom-color: #2e7d32; }
+    .theme-green #board input { background: #f8fff8; color: #1b5e20; }
+    .theme-green #board input.fixed { background: #c8e6c9; color: #66bb6a; }
+    .theme-green #board input:focus { outline: 2px solid #2e7d32; }
+    .theme-green #msg { color: #2e7d32; }
+
+    .theme-warm {
+      background: #fff3e0; color: #e65100;
+    }
+    .theme-warm .toolbar select { background: #ffffff; color: #e65100; border-color: #ffcc80; }
+    .theme-warm .toolbar button { background: #ef6c00; color: #fff; }
+    .theme-warm .toolbar button.secondary { background: #f57c00; }
+    .theme-warm #board { background: #ffffff; border-color: #ffe0b2; }
+    .theme-warm #board td { border-color: #fff3e0; }
+    .theme-warm #board td:nth-child(3n) { border-right-color: #ef6c00; }
+    .theme-warm #board tr:nth-child(3n) td { border-bottom-color: #ef6c00; }
+    .theme-warm #board input { background: #fffaf0; color: #e65100; }
+    .theme-warm #board input.fixed { background: #ffe0b2; color: #ff9800; }
+    .theme-warm #board input:focus { outline: 2px solid #ef6c00; }
+    .theme-warm #msg { color: #ef6c00; }
   </style>
 </head>
 <body>
@@ -33,6 +104,14 @@
       <option value="medium" selected>中等</option>
       <option value="hard">困难</option>
     </select>
+    <label>皮肤：</label>
+    <select id="theme">
+      <option value="dark">深色</option>
+      <option value="light">浅色</option>
+      <option value="blue">蓝色</option>
+      <option value="green">绿色</option>
+      <option value="warm">暖橙</option>
+    </select>
     <button id="btnNew">新游戏</button>
     <button id="btnCheck" class="secondary">检查答案</button>
     <button id="btnSolution" class="secondary">显示答案</button>
@@ -43,6 +122,18 @@
   <script>
     const API = "";
     let puzzle = [], solution = [], fixed = new Set();
+
+    function applyTheme(themeName) {
+      document.body.className = "";
+      document.body.classList.add("theme-" + themeName);
+      document.getElementById("theme").value = themeName;
+      localStorage.setItem("sudoku-theme", themeName);
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem("sudoku-theme") || "dark";
+      applyTheme(savedTheme);
+    }
 
     function cellId(r, c) { return "c-" + r + "-" + c; }
 
@@ -150,6 +241,10 @@
     }
 
     render();
+    initTheme();
+    document.getElementById("theme").addEventListener("change", function() {
+      applyTheme(this.value);
+    });
     document.getElementById("btnNew").addEventListener("click", newGame);
     document.getElementById("btnCheck").addEventListener("click", check);
     document.getElementById("btnSolution").addEventListener("click", showSolution);
